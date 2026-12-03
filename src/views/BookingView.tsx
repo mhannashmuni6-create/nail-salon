@@ -385,7 +385,6 @@ export const BookingView: React.FC<BookingViewProps> = ({
       duration: confirmed.durationMinutes,
       date: confirmed.date,
       time: confirmed.timeSlot,
-      reference: bookingRef,
     });
 
     scrollStepToTop();
@@ -881,6 +880,14 @@ END:VCALENDAR`;
           </div>
 
           <div className="bg-white rounded-2xl border border-[#E8DCD0] p-6 sm:p-8 space-y-6">
+            {/* Fictional Details Notice */}
+            <div className="flex items-start gap-2.5 text-xs text-[#59443F]/85 bg-[#F5E6E8]/60 px-4 py-3 rounded-xl border border-[#E8DCD0]">
+              <AlertCircle className="w-4 h-4 text-[#C9959B] shrink-0 mt-0.5" />
+              <span>
+                Please enter fictional details (such as a sample name, phone number, and email) rather than real personal information. Appointment notifications, SMS reminders, and email confirmations are simulated for demonstration only.
+              </span>
+            </div>
+
             {/* Full Name */}
             <div className="space-y-1.5">
               <label
@@ -934,7 +941,7 @@ END:VCALENDAR`;
               </div>
               {errors.phone && <p className="text-xs text-red-600">{errors.phone}</p>}
               <p className="text-[11px] text-[#59443F]/60">
-                Used for SMS appointment confirmations and booking reminders.
+                Simulated only &mdash; no real SMS confirmations or appointment reminders are sent. Please use a fictional number.
               </p>
             </div>
 
@@ -963,19 +970,22 @@ END:VCALENDAR`;
                 />
               </div>
               {errors.email && <p className="text-xs text-red-600">{errors.email}</p>}
+              <p className="text-[11px] text-[#59443F]/60">
+                Simulated only &mdash; no email confirmation or appointment notification will be sent. Please use a fictional email.
+              </p>
             </div>
 
             {/* Reminder Opt-In Checkbox */}
-            <div className="pt-2 flex items-center gap-3">
+            <div className="pt-2 flex items-start gap-3">
               <input
                 id="reminder"
                 type="checkbox"
                 checked={reminderOptIn}
                 onChange={(e) => setReminderOptIn(e.target.checked)}
-                className="w-4 h-4 accent-[#59443F] rounded"
+                className="w-4 h-4 mt-0.5 accent-[#59443F] rounded"
               />
-              <label htmlFor="reminder" className="text-xs text-[#59443F]/85 cursor-pointer">
-                Send me a calendar invite and SMS reminder 24 hours prior to my session.
+              <label htmlFor="reminder" className="text-xs text-[#59443F]/85 cursor-pointer leading-relaxed">
+                Simulate 24-hour SMS reminder, email confirmation, and appointment notification preference (demonstration only &mdash; no real messages are sent).
               </label>
             </div>
           </div>

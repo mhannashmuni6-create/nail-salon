@@ -14,11 +14,18 @@ import {
 import { SALON_INFO } from '../data/salonData';
 import { trackEvent } from '../utils/analytics';
 
+const CONTACT_SUBJECT_OPTIONS = [
+  'Appointment Question / Consultation',
+  'Bespoke Nail Art & Reference Check',
+  'Bridal or Group Booking',
+  'General Salon Feedback',
+] as const;
+
 export const ContactView: React.FC = () => {
   // Contact form state
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
-  const [subject, setSubject] = useState('Appointment Question / Consultation');
+  const [subject, setSubject] = useState<string>(CONTACT_SUBJECT_OPTIONS[0]);
   const [message, setMessage] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
@@ -36,9 +43,15 @@ export const ContactView: React.FC = () => {
     e.preventDefault();
     if (!validate()) return;
 
+    const safeSubject = CONTACT_SUBJECT_OPTIONS.includes(
+      subject as (typeof CONTACT_SUBJECT_OPTIONS)[number]
+    )
+      ? subject
+      : CONTACT_SUBJECT_OPTIONS[0];
+
     setIsSubmitted(true);
     trackEvent('contact_form_submit', {
-      subject,
+      subject: safeSubject,
       messageLength: message.length,
     });
   };
@@ -77,29 +90,25 @@ export const ContactView: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3">
-                <Phone className="w-5 h-5 text-[#C9959B] shrink-0" />
+              <div className="flex items-start gap-3">
+                <Phone className="w-5 h-5 text-[#C9959B] shrink-0 mt-0.5" />
                 <div>
                   <strong className="block text-[#59443F]">Phone</strong>
-                  <a
-                    href={`tel:${SALON_INFO.phone}`}
-                    className="hover:text-[#C9959B] transition-colors font-mono"
-                  >
-                    {SALON_INFO.phoneDisplay}
-                  </a>
+                  <span className="font-mono">{SALON_INFO.phoneDisplay}</span>
+                  <p className="text-xs text-[#59443F]/60 mt-0.5">
+                    Fictional studio phone number for academic demonstration
+                  </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3">
-                <Mail className="w-5 h-5 text-[#C9959B] shrink-0" />
+              <div className="flex items-start gap-3">
+                <Mail className="w-5 h-5 text-[#C9959B] shrink-0 mt-0.5" />
                 <div>
                   <strong className="block text-[#59443F]">Email</strong>
-                  <a
-                    href={`mailto:${SALON_INFO.email}`}
-                    className="hover:text-[#C9959B] transition-colors"
-                  >
-                    {SALON_INFO.email}
-                  </a>
+                  <span>{SALON_INFO.email}</span>
+                  <p className="text-xs text-[#59443F]/60 mt-0.5">
+                    Fictional studio email address for academic demonstration
+                  </p>
                 </div>
               </div>
             </div>
@@ -166,9 +175,11 @@ export const ContactView: React.FC = () => {
             </div>
 
             {/* Subtle demo notice */}
-            <p className="text-xs text-[#59443F]/75 flex items-center gap-2">
-              <Info className="w-3.5 h-3.5 text-[#C9959B] shrink-0" />
-              <span>Demo contact form &mdash; messages are not sent or stored.</span>
+            <p className="text-xs text-[#59443F]/85 flex items-start gap-2 bg-[#F5E6E8]/60 border border-[#E8DCD0] rounded-xl px-4 py-3">
+              <Info className="w-4 h-4 text-[#C9959B] shrink-0 mt-0.5" />
+              <span>
+                Demo contact form &mdash; please use fictional personal details (such as a sample name and email) rather than real information. Messages are not sent, emailed, or stored.
+              </span>
             </p>
 
             {isSubmitted ? (
@@ -241,10 +252,11 @@ export const ContactView: React.FC = () => {
                     onChange={(e) => setSubject(e.target.value)}
                     className="w-full px-4 py-3 rounded-xl border border-[#E8DCD0] bg-white text-sm text-[#59443F] focus:outline-none focus:border-[#C9959B]"
                   >
-                    <option value="Appointment Question / Consultation">Appointment Question / Consultation</option>
-                    <option value="Bespoke Nail Art & Reference Check">Bespoke Nail Art &amp; Reference Check</option>
-                    <option value="Bridal or Group Booking">Bridal or Group Booking</option>
-                    <option value="General Salon Feedback">General Salon Feedback</option>
+                    {CONTACT_SUBJECT_OPTIONS.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
                   </select>
                 </div>
 

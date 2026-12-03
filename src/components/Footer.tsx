@@ -159,15 +159,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </p>
                 <p className="flex items-center gap-2.5">
                   <Phone className="w-4 h-4 text-[#C9959B] shrink-0" />
-                  <a href={`tel:${SALON_INFO.phone}`} className="hover:text-[#C9959B] transition-colors font-mono">
-                    {SALON_INFO.phoneDisplay}
-                  </a>
+                  <span className="font-mono">{SALON_INFO.phoneDisplay}</span>
                 </p>
                 <p className="flex items-center gap-2.5">
                   <Mail className="w-4 h-4 text-[#C9959B] shrink-0" />
-                  <a href={`mailto:${SALON_INFO.email}`} className="hover:text-[#C9959B] transition-colors">
-                    {SALON_INFO.email}
-                  </a>
+                  <span>{SALON_INFO.email}</span>
+                </p>
+                <p className="text-xs text-[#59443F]/65 italic">
+                  Fictional contact details provided for academic demonstration only.
                 </p>
               </div>
 
@@ -181,8 +180,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </div>
           </div>
 
+          {/* Academic Prototype Disclaimer */}
+          <div className="pt-8 pb-6 border-b border-[#E8DCD0]/80">
+            <p
+              role="note"
+              className="text-xs leading-relaxed text-[#59443F]/90 text-center sm:text-left bg-[#F5E6E8]/60 border border-[#E8DCD0] rounded-xl px-4 py-3"
+            >
+              This website is a student-created prototype developed for an academic assessment at Flinders University. The business, products and services presented are fictional and are not available for purchase or commercial engagement. This website is intended for educational purposes only.
+            </p>
+          </div>
+
           {/* Bottom Bar: Copyright and Legal */}
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#59443F]/70">
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#59443F]/70">
             <div>
               © {new Date().getFullYear()} Nail Muse Studio. All rights reserved. Crafted with care in Melbourne, Australia.
             </div>
@@ -226,13 +235,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               {activeModal === 'privacy' ? (
                 <>
                   <p>
-                    At Nail Muse Studio Melbourne, we respect your privacy and are committed to protecting your personal information.
+                    <strong>Academic Prototype Notice:</strong> Nail Muse Studio is a fictional, student-created website prototype developed for an academic assessment at Flinders University. It does not represent a real business, and no commercial bookings, products, or services are offered.
                   </p>
                   <p>
-                    <strong>Information Collection:</strong> Contact details provided through our booking requests and inquiry forms are strictly used to coordinate salon appointments and customer service.
+                    <strong>Demonstration Forms &amp; Data Handling:</strong> Information entered into the demonstration booking and contact forms stays temporarily in your browser during your active session only. It is never transmitted to a business or server, is not permanently stored, and is never used to contact visitors. Please enter fictional details rather than real personal information.
                   </p>
                   <p>
-                    <strong>Data Security:</strong> We do not sell or rent customer data to third parties. All booking communications follow strict Australian Privacy Principles (APPs).
+                    <strong>Website Analytics:</strong> This prototype uses Google Analytics (GA4) solely for academic website performance and usability analysis (such as page views and non-personal interaction events). Names, email addresses, phone numbers, and form messages are not transmitted to Google Analytics.
                   </p>
                 </>
               ) : (
