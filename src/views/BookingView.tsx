@@ -861,6 +861,7 @@ END:VCALENDAR`;
             </label>
             <textarea
               id="designNotes"
+              data-uxtr="disable"
               rows={3}
               value={designNotes}
               onChange={(e) => setDesignNotes(e.target.value)}
@@ -879,7 +880,10 @@ END:VCALENDAR`;
             <span className="text-xs text-[#59443F]/70">Step 4 of 5</span>
           </div>
 
-          <div className="bg-white rounded-2xl border border-[#E8DCD0] p-6 sm:p-8 space-y-6">
+          <div
+            data-uxtr="disable"
+            className="bg-white rounded-2xl border border-[#E8DCD0] p-6 sm:p-8 space-y-6"
+          >
             {/* Fictional Details Notice */}
             <div className="flex items-start gap-2.5 text-xs text-[#59443F]/85 bg-[#F5E6E8]/60 px-4 py-3 rounded-xl border border-[#E8DCD0]">
               <AlertCircle className="w-4 h-4 text-[#C9959B] shrink-0 mt-0.5" />
@@ -900,6 +904,7 @@ END:VCALENDAR`;
                 <User className="w-4 h-4 text-[#C9959B] absolute left-4 top-3.5" />
                 <input
                   id="fullName"
+                  data-uxtr="disable"
                   type="text"
                   value={fullName}
                   onChange={(e) => {
@@ -927,6 +932,7 @@ END:VCALENDAR`;
                 <Phone className="w-4 h-4 text-[#C9959B] absolute left-4 top-3.5" />
                 <input
                   id="phone"
+                  data-uxtr="disable"
                   type="tel"
                   value={phone}
                   onChange={(e) => {
@@ -957,6 +963,7 @@ END:VCALENDAR`;
                 <Mail className="w-4 h-4 text-[#C9959B] absolute left-4 top-3.5" />
                 <input
                   id="email"
+                  data-uxtr="disable"
                   type="email"
                   value={email}
                   onChange={(e) => {
@@ -979,6 +986,7 @@ END:VCALENDAR`;
             <div className="pt-2 flex items-start gap-3">
               <input
                 id="reminder"
+                data-uxtr="disable"
                 type="checkbox"
                 checked={reminderOptIn}
                 onChange={(e) => setReminderOptIn(e.target.checked)}
@@ -1081,14 +1089,20 @@ END:VCALENDAR`;
                     <strong>Length:</strong> {nailLength}
                   </p>
                   {designNotes && (
-                    <p className="italic text-xs text-[#59443F]/75">
+                    <p
+                      data-uxtr="disable"
+                      className="italic text-xs text-[#59443F]/75"
+                    >
                       &ldquo;{designNotes}&rdquo;
                     </p>
                   )}
                 </div>
               </div>
 
-              <div className="space-y-3 sm:col-span-2 pt-4 border-t border-[#E8DCD0]/60">
+              <div
+                data-uxtr="disable"
+                className="space-y-3 sm:col-span-2 pt-4 border-t border-[#E8DCD0]/60"
+              >
                 <h4 className="font-serif text-base font-semibold text-[#59443F]">
                   Client Contact
                 </h4>
@@ -1200,8 +1214,11 @@ END:VCALENDAR`;
               Demo Booking Staged!
             </h2>
             <p className="text-sm text-[#59443F]/85 max-w-md mx-auto leading-relaxed">
-              Thank you, <span className="font-semibold">{confirmedBooking.fullName}</span>. Your
-              selected services and appointment preferences are summarised below.
+              Thank you,{' '}
+              <span data-uxtr="disable" className="font-semibold">
+                {confirmedBooking.fullName}
+              </span>
+              . Your selected services and appointment preferences are summarised below.
             </p>
           </div>
 

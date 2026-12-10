@@ -189,7 +189,11 @@ export const ContactView: React.FC = () => {
                 </div>
                 <h3 className="font-serif text-2xl text-[#59443F]">Demo Form Completed Successfully</h3>
                 <p className="text-sm text-[#59443F]/85 max-w-md mx-auto leading-relaxed">
-                  Thank you, <span className="font-semibold">{fullName}</span>. Please note that this is an <strong>interactive demonstration only</strong> for a university assessment. <strong>No message has been sent</strong>, no data has been stored, and <strong>no response email will be received</strong>.
+                  Thank you,{' '}
+                  <span data-uxtr="disable" className="font-semibold">
+                    {fullName}
+                  </span>
+                  . Please note that this is an <strong>interactive demonstration only</strong> for a university assessment. <strong>No message has been sent</strong>, no data has been stored, and <strong>no response email will be received</strong>.
                 </p>
                 <div className="pt-2">
                   <button
@@ -204,7 +208,7 @@ export const ContactView: React.FC = () => {
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} data-uxtr="disable" className="space-y-5">
                 {/* Full Name */}
                 <div className="space-y-1.5">
                   <label htmlFor="contactName" className="block text-xs uppercase tracking-wider text-[#59443F] font-semibold">
@@ -212,6 +216,7 @@ export const ContactView: React.FC = () => {
                   </label>
                   <input
                     id="contactName"
+                    data-uxtr="disable"
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
@@ -230,6 +235,7 @@ export const ContactView: React.FC = () => {
                   </label>
                   <input
                     id="contactEmail"
+                    data-uxtr="disable"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -267,6 +273,7 @@ export const ContactView: React.FC = () => {
                   </label>
                   <textarea
                     id="contactMessage"
+                    data-uxtr="disable"
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
