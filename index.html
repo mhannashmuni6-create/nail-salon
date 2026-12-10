@@ -11,6 +11,63 @@
     </script>
     <!-- UXtweak -->
     <script type="text/javascript">(function(u,x,t,w,e,a,k,s){a=function(v){try{u.setItem(t+e,v)}catch(e){}v=JSON.parse(v);for(k=0;k<v.length;k++){s=x.createElement("script");s.text="(function(u,x,t,w,e,a,k){a=u[e]=function(){a.q.push(arguments)};a.q=[];a.t=+new Date;a.c=w;k=x.createElement('script');k.async=1;k.src=t;x.getElementsByTagName('head')[0].appendChild(k)})(window,document,'"+v[k].u+"',"+JSON.stringify(v[k].c)+",'"+v[k].g+"')";x.getElementsByTagName("head")[0].appendChild(s)}};try{k=u.getItem(t+e)}catch(e){}if(k){return a(k)}k=new XMLHttpRequest;k.onreadystatechange=function(){if(k.readyState==4&&k.status==200)a(k.responseText)};k.open("POST",w+e);k.send(x.URL)})(sessionStorage,document,"uxt:","https://api.uxtweak.com/snippet/","915f4ae3-6382-4d6e-897d-b70b4d1dc6ae");</script>
+    <!-- UXtweak Verify User Consent API -->
+    <script type="text/javascript">
+      (function () {
+        var applied = false;
+        var observer = null;
+        var pollTimer = null;
+        var timeoutTimer = null;
+
+        function applyUxtweakConsent() {
+          if (applied || typeof window.uxtr !== 'function') {
+            return false;
+          }
+          applied = true;
+          window.uxtr('consentForms', false, 'Form input recording is not permitted for this academic prototype.');
+          window.uxtr('consentIp', false, 'IP address recording is not permitted for this academic prototype.');
+          window.uxtr('consentApi', false, 'User identification is not permitted for this academic prototype.');
+
+          if (observer) {
+            observer.disconnect();
+            observer = null;
+          }
+          if (pollTimer) {
+            clearInterval(pollTimer);
+            pollTimer = null;
+          }
+          if (timeoutTimer) {
+            clearTimeout(timeoutTimer);
+            timeoutTimer = null;
+          }
+          return true;
+        }
+
+        if (!applyUxtweakConsent()) {
+          if (typeof MutationObserver === 'function' && document.head) {
+            observer = new MutationObserver(function () {
+              applyUxtweakConsent();
+            });
+            observer.observe(document.head, { childList: true });
+          }
+
+          pollTimer = setInterval(function () {
+            applyUxtweakConsent();
+          }, 50);
+
+          timeoutTimer = setTimeout(function () {
+            if (observer) {
+              observer.disconnect();
+              observer = null;
+            }
+            if (pollTimer) {
+              clearInterval(pollTimer);
+              pollTimer = null;
+            }
+          }, 15000);
+        }
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nail Muse Studio – Boutique Nail & Beauty Salon Melbourne</title>
