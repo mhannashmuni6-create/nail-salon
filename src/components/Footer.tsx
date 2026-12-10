@@ -238,10 +238,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     <strong>Academic Prototype Notice:</strong> Nail Muse Studio is a fictional, student-created website prototype developed for an academic assessment at Flinders University. It does not represent a real business, and no commercial bookings, products, or services are offered.
                   </p>
                   <p>
-                    <strong>Demonstration Forms &amp; Data Handling:</strong> Information entered into the demonstration booking and contact forms stays temporarily in your browser during your active session only. It is never transmitted to a business or server, is not permanently stored, and is never used to contact visitors. Please enter fictional details rather than real personal information.
+                    <strong>Demonstration Forms &amp; Data Handling:</strong> Information entered into the demonstration booking and contact forms stays temporarily in your browser during your active session only. It is never transmitted to a business or server, is not permanently stored, and is never used to contact visitors. Visitors and study participants are reminded not to enter real personal or sensitive information.
                   </p>
                   <p>
-                    <strong>Website Analytics:</strong> This prototype uses Google Analytics (GA4) solely for academic website performance and usability analysis (such as page views and non-personal interaction events). Names, email addresses, phone numbers, and form messages are not transmitted to Google Analytics.
+                    <strong>Website Analytics (Google Analytics 4):</strong> This prototype uses Google Analytics (GA4) solely for academic website performance and optimisation analysis (such as page views and non-personal interaction events). Names, email addresses, phone numbers, and form messages are not transmitted to Google Analytics.
+                  </p>
+                  <p>
+                    <strong>Usability Testing &amp; UXtweak:</strong> This website also includes UXtweak for academic website usability testing and optimisation. Usability study recordings are intended only for consenting study participants rather than ordinary website visitors. When you voluntarily choose to participate in a UXtweak usability study, UXtweak may collect your website interactions, navigation behaviour, screen recordings, and feedback strictly for academic assessment purposes. Participation is completely voluntary, and you may leave or withdraw from the study at any time. Please do not enter real personal or sensitive information during testing.
                   </p>
                 </>
               ) : (
