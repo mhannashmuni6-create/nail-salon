@@ -17,7 +17,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
   return (
     <>
-      <footer className="bg-[#FAF7F2] border-t border-[#E8DCD0] text-[#59443F] pt-16 pb-12">
+      <footer className="bg-[#FAF7F2] border-t border-[#E8DCD0] text-[#59443F] pt-16 pb-24 sm:pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 pb-14 border-b border-[#E8DCD0]/80">
             {/* Col 1: Brand & Tagline */}
@@ -245,6 +245,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   </p>
                   <p>
                     <strong>Usability Testing &amp; UXtweak:</strong> This website also includes UXtweak for academic website usability testing and optimisation. Usability study recordings are intended only for consenting study participants rather than ordinary website visitors. When you voluntarily choose to participate in a UXtweak usability study, UXtweak may collect your website interactions, navigation behaviour, screen recordings, and feedback strictly for academic assessment purposes. Participation is completely voluntary, and you may leave or withdraw from the study at any time. Please do not enter real personal or sensitive information during testing.
+                  </p>
+                  <p>
+                    <strong>Chatbot Assistant (Muse Assistant via Zapier):</strong> Muse Assistant uses Zapier, a third-party chatbot service. Messages you choose to enter into Muse Assistant are processed by Zapier and may be stored or logged on Zapier&apos;s platform in accordance with Zapier&apos;s policies. Please do not enter real personal, financial, or sensitive health information when using the chatbot.
                   </p>
                 </>
               ) : (

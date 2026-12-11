@@ -1128,7 +1128,7 @@ END:VCALENDAR`;
 
       {/* UNIFIED STICKY BOTTOM NAVIGATION & APPOINTMENT SUMMARY BAR (STEPS 1 TO 5) */}
       {currentStep <= 5 && (
-        <div className="sticky bottom-3 sm:bottom-4 z-30 pt-2">
+        <div className="sticky bottom-20 xl:bottom-4 z-30 pt-2">
           <div className="bg-[#FAF7F2]/95 backdrop-blur-md border border-[#E8DCD0] rounded-2xl shadow-lg p-3.5 sm:px-6 sm:py-4 space-y-2.5">
             {currentStep === 5 && (
               <div className="flex items-center justify-center sm:justify-end gap-2 text-xs text-[#59443F]/85 bg-[#F5E6E8]/75 px-3.5 py-2 rounded-xl border border-[#E8DCD0]">

@@ -68,6 +68,12 @@
         }
       })();
     </script>
+    <!-- Zapier Interfaces Chatbot (Muse Assistant) -->
+    <script
+      async
+      type="module"
+      src="https://interfaces.zapier.com/assets/web-components/zapier-interfaces/zapier-interfaces.esm.js"
+    ></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nail Muse Studio – Boutique Nail & Beauty Salon Melbourne</title>
@@ -143,6 +149,47 @@
   </head>
   <body class="bg-[#FAF7F2] text-[#59443F] font-sans antialiased selection:bg-[#F5E6E8] selection:text-[#59443F]">
     <div id="root"></div>
+    <!-- Muse Assistant Floating Chatbot (rendered once outside React root to prevent duplicates across navigation) -->
+    <div id="muse-assistant-container" class="relative z-[60] md:z-40" data-uxtr="disable">
+      <zapier-interfaces-chatbot-embed
+        is-popup="true"
+        chatbot-id="cmxis8xxe001a3pyj4ev86m75"
+        style-override="max-height: 100dvh; max-width: 100vw;"
+      ></zapier-interfaces-chatbot-embed>
+    </div>
+    <script type="text/javascript">
+      (function () {
+        var container = document.getElementById('muse-assistant-container');
+        if (!container) return;
+
+        function isTrustedZapierMessage(event) {
+          if (typeof event.origin !== 'string') return false;
+          if (!/^https:\/\/([a-z0-9-]+\.)?zapier\.(com|app)$/i.test(event.origin)) {
+            return false;
+          }
+          var embed = container.querySelector('zapier-interfaces-chatbot-embed');
+          var iframe = embed && embed.shadowRoot ? embed.shadowRoot.querySelector('iframe') : null;
+          if (iframe && iframe.contentWindow && event.source !== iframe.contentWindow) {
+            return false;
+          }
+          return true;
+        }
+
+        window.addEventListener('message', function (event) {
+          if (!isTrustedZapierMessage(event)) {
+            return;
+          }
+
+          if (event.data === 'zChatbotOpened') {
+            container.classList.remove('md:z-40');
+            container.classList.add('md:z-[60]');
+          } else if (event.data === 'zChatbotClosed') {
+            container.classList.remove('md:z-[60]');
+            container.classList.add('md:z-40');
+          }
+        });
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
